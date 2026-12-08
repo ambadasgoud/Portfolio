@@ -268,41 +268,6 @@ gsap.to(".scroll-progress__bar", {
 });
 
 // ===============================
-// CUSTOM CURSOR
-// ===============================
-
-if (finePointer && !reduceMotion) {
-    document.body.classList.add("has-cursor");
-
-    const cursor = document.querySelector(".cursor");
-    const dot = document.querySelector(".cursor__dot");
-    const ring = document.querySelector(".cursor__ring");
-
-    const dotX = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power3" });
-    const dotY = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power3" });
-    const ringX = gsap.quickTo(ring, "x", { duration: 0.45, ease: "power3" });
-    const ringY = gsap.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
-
-    window.addEventListener("pointermove", e => {
-        dotX(e.clientX); dotY(e.clientY);
-        ringX(e.clientX); ringY(e.clientY);
-    });
-
-    document.addEventListener("mouseleave", () => gsap.to(cursor, { opacity: 0, duration: 0.2 }));
-    document.addEventListener("mouseenter", () => gsap.to(cursor, { opacity: 1, duration: 0.2 }));
-
-    document.querySelectorAll(".video-card, .podcast-card").forEach(card => {
-        card.addEventListener("mouseenter", () => cursor.classList.add("is-media"));
-        card.addEventListener("mouseleave", () => cursor.classList.remove("is-media"));
-    });
-
-    document.querySelectorAll("a, .feedback-card, .result-card").forEach(el => {
-        el.addEventListener("mouseenter", () => cursor.classList.add("is-link"));
-        el.addEventListener("mouseleave", () => cursor.classList.remove("is-link"));
-    });
-}
-
-// ===============================
 // MAGNETIC BUTTONS
 // ===============================
 
