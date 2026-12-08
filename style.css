@@ -490,6 +490,50 @@
  }
 
  /* ==========================
+   MOTION DESIGNING (16:9)
+========================== */
+
+ .motion-design-grid {
+     grid-template-columns: repeat(2, 1fr);
+ }
+
+ .video-card--wide {
+     aspect-ratio: 16 / 9;
+     background: #000;
+ }
+
+ .video-card--wide video {
+     object-fit: contain;
+ }
+
+ /* These videos are light, so shade the bottom to keep the label readable. */
+ .video-card--wide::after {
+     content: '';
+     position: absolute;
+     inset: auto 0 0 0;
+     height: 45%;
+     background: linear-gradient(to top, rgba(0, 0, 0, .65), transparent);
+     pointer-events: none;
+     z-index: 1;
+     transition: opacity .4s;
+ }
+
+ .video-card--wide .video-overlay {
+     z-index: 2;
+ }
+
+ .video-card--wide .play-btn {
+     z-index: 3;
+     background: rgba(0, 0, 0, .35);
+ }
+
+ @media(max-width:768px) {
+     .motion-design-grid {
+         grid-template-columns: 1fr;
+     }
+ }
+
+ /* ==========================
    PODCAST
 ========================== */
 
